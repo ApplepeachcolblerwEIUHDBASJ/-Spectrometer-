@@ -1,0 +1,40 @@
+// Include the SoftwareSerial library to create a virtual serial port for Bluetooth
+#include <SoftwareSerial.h>
+
+// Define pin connections
+const int irPin = 7;  // IR sensor signal pin
+const int btTx = 10;  // Arduino TX (connects to Bluetooth RX)
+const int btRx = 11;  // Arduino RX (connects to Bluetooth TX)
+
+// Create a SoftwareSerial object named "bluetooth" to handle Bluetooth communication
+SoftwareSerial bluetooth(btTx, btRx);
+
+void setup() {
+    // Start the Serial Monitor (for debugging via USB)
+    Serial.begin(9600);  
+
+    // Start communication with the Bluetooth module
+    bluetooth.begin(9600);
+
+    // Set the IR sensor pin as an input
+    pinMode(irPin, INPUT);
+
+    // Print a message to confirm setup
+    Serial.println("IR Sensor and Bluetooth Ready!");
+}
+
+void loop() {
+    // Read the IR sensor state (0 = detected, 1 = not detected)
+    int irState = digitalRead(irPin);
+
+    // Print the IR sensor state to the Serial Monitor
+    Serial.print("IR Sensor State: ");
+    Serial.println(irState);
+
+    // Send the IR sensor state to the Bluetooth module
+    bluetooth.print("IR Sensor State: ");
+    bluetooth.println(irState);    
+
+    // Small delay to reduce repeated messages
+    delay(500);
+}
